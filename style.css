@@ -1,0 +1,177 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.2),
+            rgba(0, 0, 0, 0.2)),
+        url("https://images.unsplash.com/photo-1506744038136-46273834b3fb");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+.title {
+    color: white;
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 15px white;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 10px white;
+    }
+
+    to {
+        transform: scale(1.05);
+        text-shadow: 0 0 25px white;
+    }
+}
+
+.calculator {
+    width: 380px;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.theme-btn {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#display {
+    width: 100%;
+    height: 80px;
+    border: none;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 2rem;
+    text-align: right;
+    padding: 15px;
+    margin-bottom: 20px;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 65px;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:not(.operator):not(.equal):not(.theme-btn):not(.clear-history-btn) {
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    color: white;
+}
+
+.operator {
+    background: linear-gradient(135deg, #f857a6, #ff5858);
+    color: white;
+}
+
+.equal {
+    background: linear-gradient(135deg, #00c9ff, #92fe9d);
+    color: white;
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+.history {
+    margin-top: 20px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    color: white;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.clear-history-btn {
+    height: 35px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #ff512f, #dd2476);
+    color: white;
+    cursor: pointer;
+}
+
+.history ul {
+    list-style: none;
+}
+
+.history li {
+    padding: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.light-mode {
+    background: #f5f5f5;
+}
+
+.light-mode .calculator {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.light-mode .history {
+    color: black;
+}
+
+@media(max-width:500px) {
+    .calculator {
+        width: 95%;
+    }
+
+    button {
+        height: 55px;
+        font-size: 1.1rem;
+    }
+}
